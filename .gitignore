@@ -13,3 +13,5 @@ web/dist/
 
 .DS_Store
 web/public/bridgeatlas_request.ipynb
+.vercel
+.env*

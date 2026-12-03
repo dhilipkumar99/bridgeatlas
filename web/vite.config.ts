@@ -1,11 +1,12 @@
 import { defineConfig } from "vite";
 
-// On GitHub Actions the repo is known, so "Open in Colab" can open the request notebook straight from GitHub
-// (public repos only). Elsewhere the page offers the notebook as a download. Override with VITE_COLAB_URL.
-const repo = process.env.GITHUB_REPOSITORY;
-process.env.VITE_COLAB_URL ??= repo
-  ? `https://colab.research.google.com/github/${repo}/blob/${process.env.GITHUB_REF_NAME || "main"}/precompute/notebooks/bridgeatlas_request.ipynb`
-  : "";
+// "Open in Colab" opens the request notebook straight from the public GitHub repo. The repo comes from the CI
+// environment (GitHub Actions, Vercel) and defaults to the canonical one. Override with VITE_COLAB_URL.
+const env = process.env;
+const repo = env.GITHUB_REPOSITORY
+  ?? (env.VERCEL_GIT_REPO_OWNER && env.VERCEL_GIT_REPO_SLUG ? `${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}` : "dhilipkumar99/bridgeatlas");
+const ref = env.GITHUB_REF_NAME || env.VERCEL_GIT_COMMIT_REF || "main";
+env.VITE_COLAB_URL ??= `https://colab.research.google.com/github/${repo}/blob/${ref}/precompute/notebooks/bridgeatlas_request.ipynb`;
 
 // BASE lets the same build serve from a subpath (e.g. GitHub Pages /<repo>/).
 export default defineConfig({

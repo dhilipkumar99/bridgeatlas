@@ -4,6 +4,8 @@ A static, open-source lookup site for genes and diseases. Researchers get **cura
 
 No backend. The model runs offline once. The site is static files plus browser calls to public APIs, so it can be hosted free on GitHub Pages.
 
+**Live:** https://bridgeatlas.symnexus.co (Vercel) · https://dhilipkumar99.github.io/bridgeatlas/ (GitHub Pages)
+
 > Independent project, not affiliated with or endorsed by NASA. Research use only: model outputs are hypotheses about co-expression structure. They are not causal, regulatory or clinical claims.
 
 ## What the model contributes
@@ -116,7 +118,7 @@ npm run dev      # http://localhost:5173
 npm run build    # static output in web/dist
 ```
 
-`.github/workflows/pages.yml` deploys `web/dist` to GitHub Pages on push to `main`. Commit `web/public/data` after `pull-site`: CI doesn't run the model.
+Every push to `main` deploys to both hosts: `.github/workflows/pages.yml` builds for GitHub Pages, and Vercel (configured by `vercel.json`, Git-connected) serves `bridgeatlas.symnexus.co`, whose DNS is a CNAME to `cname.vercel-dns.com`. Commit `web/public/data` after `pull-site`: CI doesn't run the model.
 
 ## Data sources and licenses
 
