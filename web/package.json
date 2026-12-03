@@ -1,0 +1,21 @@
+{
+  "name": "bridgeatlas-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "sync-notebook": "node -e \"require('fs').copyFileSync('../precompute/notebooks/bridgeatlas_request.ipynb','public/bridgeatlas_request.ipynb')\"",
+    "predev": "npm run sync-notebook",
+    "prebuild": "npm run sync-notebook",
+    "test": "node --experimental-strip-types --no-warnings scripts/check-protocol.ts"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

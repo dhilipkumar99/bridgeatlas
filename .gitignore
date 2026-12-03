@@ -1,0 +1,15 @@
+# precompute intermediates and caches (model weights, GTEx, full effect rows)
+precompute/.work/
+precompute/.venv/
+precompute/*.log
+precompute/dist/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# web
+web/node_modules/
+web/dist/
+
+.DS_Store
+web/public/bridgeatlas_request.ipynb
