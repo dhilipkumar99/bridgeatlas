@@ -33,12 +33,12 @@ export async function diseaseView(root: HTMLElement, efoId: string): Promise<voi
       h("nav", { class: "outlinks" }, external(`https://platform.opentargets.org/disease/${d.id}`, "Open Targets"))),
     h("div", { class: "section" },
       h("h2", { class: "section-title" }, "What is known", h("span", { class: "muted" }, " · curated, live from Open Targets")),
-      targetsPanel(d, index)),
+      h("div", { class: "panel-grid" }, targetsPanel(d, index))),
     h("div", { class: "section" },
       h("h2", { class: "section-title" }, "What the model adds", h("span", { class: "muted" }, " · NASA BridgeRNA, precomputed")),
       modeled.length < 5
         ? h("p", { class: "muted" }, "Too few associated genes are in the model vocabulary for a model view.")
-        : [
+        : h("div", { class: "panel-grid" },
           async(Promise.all(modeled.map((m) => loadGene(m.row.idx))),
             (payloads) => modelPanel(modeled.map((m) => m.row), payloads, index, meta), "Loading model neighborhoods"),
           computePanel({
@@ -50,7 +50,7 @@ export async function diseaseView(root: HTMLElement, efoId: string): Promise<voi
                 h("strong", null, "Links within the set"), " show which disease genes the model uses to predict each other."),
               h("p", null, "These are statements about the model’s learned conditional structure, not knockdown experiments or causal claims.")),
           }),
-        ]));
+        )));
 }
 
 function targetsPanel(d: DiseaseInfo, index: GeneIndex): HTMLElement {

@@ -1,5 +1,4 @@
 import { h, replace } from "../dom";
-import { loadMeta } from "../data";
 import { searchBox } from "../components/search";
 
 const EXAMPLES: [string, string][] = [
@@ -11,15 +10,10 @@ const EXAMPLES: [string, string][] = [
   ["Alzheimer disease", "#/disease/MONDO_0004975"],
 ];
 
+const NASA_RELEASE = "https://science.nasa.gov/science-research/biological-foundation-model-open-source/";
+
 export function homeView(root: HTMLElement): void {
   document.title = "BridgeAtlas · gene and disease lookup with the NASA BridgeRNA model";
-  const status = h("p", { class: "muted small status" });
-  loadMeta().then((m) => {
-    const inf = m.contexts.filter((c) => c.influence);
-    status.textContent = `${m.num_genes.toLocaleString()} modeled genes · ${m.contexts.filter((c) => c.baseline).length} tissue contexts` +
-      (inf.length ? ` · in-silico masking in ${inf.map((c) => `${c.name} (${c.influence!.sources.toLocaleString()} genes)`).join(", ")}` : "");
-  }, () => { status.textContent = "Precomputed data not found. Run the precompute pipeline (see README)."; });
-
   replace(root,
     h("section", { class: "hero" },
       h("h1", null, "Look up a gene or disease.", h("br"), "See what is known, and what a transcriptome model learned."),
@@ -28,25 +22,15 @@ export function homeView(root: HTMLElement): void {
         h("a", { href: "https://huggingface.co/nasa-compbio/NASA-BridgeRNA-Foundation-Model", target: "_blank", rel: "noopener" }, "NASA’s BridgeRNA"),
         ", a foundation model trained on 640,000 bulk RNA-seq profiles. Every panel says which kind of evidence it shows."),
       searchBox({ autofocus: true, large: true }),
-      h("p", { class: "examples" }, "Try: ", EXAMPLES.map(([label, href], i) => [i ? " · " : "", h("a", { href }, label)])),
-      status),
-    h("section", { class: "cards" },
-      card("Model-implied neighbors", "model",
-        "Genes the model represents alike when inferring them from the rest of the transcriptome, across 54 tissues. A learned co-expression prior, calibrated against random pairs."),
-      card("Tissue predictability", "model",
-        "How well the model recovers each gene’s GTEx tissue expression when the gene is hidden. Shows where a gene’s level is explained by its context."),
-      card("In-silico masking", "model",
-        "Which genes’ predictions move when the model can or cannot see this gene. A directional view of the model’s conditional structure."),
-      card("Curated evidence", "curated",
-        "Disease associations with evidence types, drugs and clinical candidates, protein interactions and gene summaries, fetched live.")),
-    h("section", { class: "caveat" },
-      h("h2", null, "What this is not"),
-      h("p", null, "BridgeRNA is a masked-expression model. It contains no disease labels, literature or interaction database. Its outputs here are research hypotheses about co-expression structure. They are not causal, regulatory, diagnostic or clinical claims. Disease information on this site comes only from curated sources. ",
-        h("a", { href: "#/about" }, "Methods and limitations"), ".")));
-}
-
-function card(title: string, kind: "model" | "curated", text: string) {
-  return h("article", { class: `card ${kind}` },
-    h("span", { class: `badge ${kind}` }, kind === "model" ? "Model-derived" : "Curated"),
-    h("h3", null, title), h("p", null, text));
+      h("p", { class: "examples" }, "Try: ", EXAMPLES.map(([label, href], i) => [i ? " · " : "", h("a", { href }, label)]))),
+    h("section", { class: "intro" },
+      h("p", null,
+        "On Dec 1st, NASA released BridgeRNA, the fifth of their open-source foundation models. BridgeRNA is trained on NASA’s Open Science Data Repository and NIH Gene Expression Omnibus data processed by ARCHS4, covering human and mouse samples",
+        h("sup", { class: "fn" }, h("a", { href: NASA_RELEASE, target: "_blank", rel: "noopener noreferrer", "aria-label": "Source 1: NASA announcement" }, "*1")),
+        ". NASA lists uses including predicting patient survival and drug sensitivity across cancer types, identifying genes linked to conditions, and filling in missing values in gene-expression datasets. In NASA’s tests, BridgeRNA kept a correlation of nearly 0.90 between predicted and measured gene expression after 70% of the data was removed, where 1.0 is a perfect match, and outperformed the other models tested, including other much larger models."),
+      h("p", null,
+        "BridgeAtlas is a platform that can be used to browse previously annotated results of BridgeRNA gene expression analysis. Search diseases or genes to find nearest neighbors. BridgeRNA and BridgeAtlas do ",
+        h("strong", null, "NOT"), " predict causal or diagnostic associations. Additional analysis utilizing in-silico masking of associated genes can be performed via a linked Google Colab request. For additional questions, help, and support email ",
+        h("a", { href: "mailto:cell.ai.solutions@gmail.com" }, "cell.ai.solutions@gmail.com"), "."),
+      h("p", { class: "footnote muted small" }, h("span", null, "*1 "), h("a", { href: NASA_RELEASE, target: "_blank", rel: "noopener noreferrer" }, NASA_RELEASE))));
 }

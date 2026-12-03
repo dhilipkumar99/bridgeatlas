@@ -68,6 +68,7 @@ function render(root: HTMLElement, gene: Ident, index: GeneIndex, meta: Meta, ma
   const modelSection = modeled && payload
     ? h("div", { class: "section" },
       h("h2", { class: "section-title" }, "What the model learned", h("span", { class: "muted" }, " · NASA BridgeRNA, precomputed")),
+      h("div", { class: "panel-grid" },
       async(payload, (p) => neighborsPanel(p, index, meta, ot), "Loading neighbors"),
       async(payload, (p) => tissuePanel(p, meta), "Loading tissue profile"),
       async(payload, (p) => maskingPanel(p, gene.symbol, index, meta), "Loading masking results"),
@@ -76,7 +77,7 @@ function render(root: HTMLElement, gene: Ident, index: GeneIndex, meta: Meta, ma
         about: h("div", null,
           h("p", null, "Computes the in-silico masking result above for one tissue you choose, on a free Google Colab GPU, and shows it here when done."),
           h("p", null, "Results are shared: once anyone has run a tissue for this gene, it loads instantly for every visitor.")),
-      }))
+      })))
     : h("div", { class: "section" },
       h("div", { class: "notice" },
         h("strong", null, `${gene.symbol} is not one of the 15,165 genes BridgeRNA models.`),
@@ -85,11 +86,11 @@ function render(root: HTMLElement, gene: Ident, index: GeneIndex, meta: Meta, ma
   const curatedSection = h("div", { class: "section" },
     h("h2", { class: "section-title" }, "What is known", h("span", { class: "muted" }, " · curated, live from Open Targets")),
     gene.ensembl
-      ? [
+      ? h("div", { class: "panel-grid" },
         async(ot, (t) => t ? diseasesPanel(t) : h("p", { class: "muted" }, "Open Targets has no record of this gene."), "Loading disease associations"),
         async(ot, (t) => t ? drugsPanel(t) : h("span"), "Loading drugs"),
         async(ot, (t) => t ? interactionsPanel(t, index) : h("span"), "Loading interactions"),
-      ]
+      )
       : h("p", { class: "muted" }, "No Ensembl ID, so curated lookups are unavailable."));
 
   replace(root, header, modelSection, curatedSection);

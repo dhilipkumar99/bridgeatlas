@@ -1,4 +1,5 @@
 import { h } from "../dom";
+import { morph } from "./morph";
 
 export type Provenance = "model" | "curated";
 
@@ -18,15 +19,13 @@ export function panel(opts: {
   const about = opts.about
     ? h("details", { class: "about" }, h("summary", null, "How to read this"), h("div", null, opts.about))
     : null;
-  return h("section", { class: `panel ${opts.provenance}`, id: opts.id },
-    h("header", null,
-      h("h2", null, opts.title),
-      h("span", { class: `badge ${opts.provenance}`, title: opts.source },
-        opts.provenance === "model" ? "Model-derived" : "Curated", h("span", { class: "src" }, ` · ${opts.source}`)),
-    ),
-    about,
-    opts.body,
-  );
+  const header = h("header", null,
+    h("h2", null, opts.title),
+    h("span", { class: `badge ${opts.provenance}`, title: opts.source },
+      opts.provenance === "model" ? "Model-derived" : "Curated", h("span", { class: "src" }, ` · ${opts.source}`)));
+  const card = h("section", { class: `panel ${opts.provenance}`, id: opts.id }, header);
+  morph(card, header, h("div", null, about, opts.body), opts.title);
+  return card;
 }
 
 export const loading = (what = "Loading") => h("p", { class: "muted loading", role: "status" }, `${what}…`);
