@@ -16,7 +16,7 @@ export function homeView(root: HTMLElement): void {
   document.title = "BridgeAtlas · gene and disease lookup with the NASA BridgeRNA model";
   replace(root,
     h("section", { class: "hero" },
-      h("h1", null, "Look up a gene or disease.", h("br"), "See what is known, and what a transcriptome model learned."),
+      h("h1", null, "Look up a gene or disease."),
       h("p", { class: "lede" },
         "BridgeAtlas puts curated evidence (Open Targets, STRING, NCBI) next to precomputed views from ",
         h("a", { href: "https://huggingface.co/nasa-compbio/NASA-BridgeRNA-Foundation-Model", target: "_blank", rel: "noopener" }, "NASA’s BridgeRNA"),
